@@ -1,0 +1,19 @@
+package main
+
+import (
+	"net/http"
+	"strconv"
+
+	"github.com/julienschmidt/httprouter"
+)
+
+// Retrieves the "ID" URL parameter from the current request context, then convert it to
+// an integer and return it. If the operation isn't successful, return 0 and an error
+func (app *application) readIDParam(r *http.Request) (int64, error) {
+	params := httprouter.ParamsFromContext(r.Context())
+	id, err := strconv.ParseInt(params.ByName("id"), 10, 64)
+	if err != nil {
+		return 0, err
+	}
+	return id, nil
+}
